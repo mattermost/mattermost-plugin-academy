@@ -49,6 +49,20 @@ function themeRgba(rgbVar: string, alpha: number) {
     return rgb ? `rgba(${rgb}, ${alpha})` : undefined;
 }
 
+// Mattermost sets the theme CSS variables as inline styles on the root
+// element, so a change to that style attribute means the theme may have changed.
+function useThemeVersion() {
+    const [version, setVersion] = useState(0);
+
+    useEffect(() => {
+        const observer = new MutationObserver(() => setVersion((v) => v + 1));
+        observer.observe(document.documentElement, {attributes: true, attributeFilter: ['style']});
+        return () => observer.disconnect();
+    }, []);
+
+    return version;
+}
+
 type TimeBucket = {
     start: number;
     count: number;
@@ -144,6 +158,7 @@ async function downloadCompletionsCSV(guideIds: string[], preset: DateRangePrese
 export default function AdminCompletionsChart(props: Props) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const chartRef = useRef<Chart | null>(null);
+    const themeVersion = useThemeVersion();
 
     const [selectedGuides, setSelectedGuides] = useState<string[]>(ALL_GUIDE_IDS);
     const [preset, setPreset] = useState<DateRangePresetId>('last_30_days');
@@ -277,7 +292,7 @@ export default function AdminCompletionsChart(props: Props) {
             chartRef.current?.destroy();
             chartRef.current = null;
         };
-    }, [points, bucket]);
+    }, [points, bucket, themeVersion]);
 
     const toggleGuide = (guideId: string) => {
         setSelectedGuides((prev) => {

@@ -5,6 +5,7 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {Chart} from 'chart.js';
 import React from 'react';
 
 import AdminCompletionsChart from './admin_completions_chart';
@@ -104,6 +105,29 @@ describe('AdminCompletionsChart', () => {
         expect(exportURL).toMatch(/from=\d+/);
         expect(exportURL).toMatch(/to=\d+/);
 
+        await view.unmount();
+    });
+
+    it('redraws the chart when the theme variables change', async () => {
+        (Chart as unknown as jest.Mock).mockClear();
+        const view = await render(<AdminCompletionsChart/>);
+
+        await waitFor(() => {
+            expect(Chart).toHaveBeenCalledTimes(2);
+        });
+        const calls = (Chart as unknown as jest.Mock).mock.calls.length;
+
+        await act(async () => {
+            document.documentElement.style.setProperty('--center-channel-color-rgb', '227, 228, 232');
+        });
+
+        await waitFor(() => {
+            expect((Chart as unknown as jest.Mock).mock.calls.length).toBe(calls + 1);
+        });
+        const options = (Chart as unknown as jest.Mock).mock.calls[calls][1].options;
+        expect(options.scales.y.ticks.color).toBe('rgba(227, 228, 232, 0.8)');
+
+        document.documentElement.style.removeProperty('--center-channel-color-rgb');
         await view.unmount();
     });
 });
