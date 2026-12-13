@@ -42,26 +42,114 @@ type Props = {
     disabled?: boolean;
 };
 
+// Theme colours, with Denim fallbacks for consoles that do not set the variables.
+const centerChannelBg = 'var(--center-channel-bg, #fff)';
+const centerChannelColor = 'var(--center-channel-color, #3f4350)';
+const centerChannelColorA = (alpha: number) => `rgba(var(--center-channel-color-rgb, 63, 67, 80), ${alpha})`;
+const buttonBg = 'var(--button-bg, #1c58d9)';
+const buttonBgA = (alpha: number) => `rgba(var(--button-bg-rgb, 28, 88, 217), ${alpha})`;
+const buttonColor = 'var(--button-color, #fff)';
+
+const indicatorStyles = (base: object) => ({
+    ...base,
+    color: centerChannelColorA(0.32),
+    '&:hover': {
+        color: centerChannelColorA(0.56),
+    },
+});
+
 const selectStyles: StylesConfig<UserOrTeamOption, true> = {
+    control: (base, state) => {
+        let borderColor = centerChannelColorA(0.24);
+        if (state.isFocused) {
+            borderColor = buttonBg;
+        } else if (state.isDisabled) {
+            borderColor = centerChannelColorA(0.16);
+        }
+
+        return {
+            ...base,
+            backgroundColor: state.isDisabled ? centerChannelColorA(0.04) : centerChannelBg,
+            borderColor,
+            boxShadow: state.isFocused ? `0 0 0 1px ${buttonBg}` : base.boxShadow,
+            '&:hover': {
+                borderColor: state.isFocused ? buttonBg : centerChannelColorA(0.48),
+            },
+        };
+    },
+    input: (base) => ({
+        ...base,
+        color: centerChannelColor,
+    }),
+    placeholder: (base) => ({
+        ...base,
+        color: centerChannelColorA(0.64),
+    }),
+    singleValue: (base) => ({
+        ...base,
+        color: centerChannelColor,
+    }),
+    dropdownIndicator: indicatorStyles,
+    clearIndicator: indicatorStyles,
+    indicatorSeparator: (base) => ({
+        ...base,
+        backgroundColor: centerChannelColorA(0.16),
+    }),
+    loadingIndicator: (base) => ({
+        ...base,
+        color: centerChannelColorA(0.32),
+    }),
+    option: (base, state) => {
+        let backgroundColor = 'transparent';
+        if (state.isSelected) {
+            backgroundColor = buttonBg;
+        } else if (state.isFocused) {
+            backgroundColor = buttonBgA(0.08);
+        }
+
+        return {
+            ...base,
+            backgroundColor,
+            color: state.isSelected ? buttonColor : centerChannelColor,
+            '&:active': {
+                backgroundColor: state.isSelected ? buttonBg : buttonBgA(0.16),
+            },
+        };
+    },
+    noOptionsMessage: (base) => ({
+        ...base,
+        color: centerChannelColorA(0.56),
+    }),
+    loadingMessage: (base) => ({
+        ...base,
+        color: centerChannelColorA(0.56),
+    }),
+    multiValueLabel: (base) => ({
+        ...base,
+        color: centerChannelColor,
+    }),
     multiValue: (base) => ({
         ...base,
-        backgroundColor: 'rgba(var(--center-channel-color-rgb), 0.08)',
+        backgroundColor: centerChannelColorA(0.08),
         borderRadius: '16px',
     }),
     multiValueRemove: (base) => ({
         ...base,
-        color: 'rgba(var(--center-channel-color-rgb), 0.56)',
+        color: centerChannelColorA(0.56),
         cursor: 'pointer',
         borderRadius: '50%',
         padding: '0',
         margin: '5px',
         '&:hover': {
-            backgroundColor: 'rgba(var(--center-channel-color-rgb), 0.08)',
-            color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+            backgroundColor: centerChannelColorA(0.08),
+            color: centerChannelColorA(0.72),
         },
     }),
     menu: (base) => ({
         ...base,
+        backgroundColor: centerChannelBg,
+        color: centerChannelColor,
+        boxShadow: `0 0 0 1px ${centerChannelColorA(0.16)}, 0 4px 11px rgba(0, 0, 0, 0.1)`,
         zIndex: 9999,
     }),
     menuPortal: (base) => ({

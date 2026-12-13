@@ -12,7 +12,7 @@
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
-    color: rgba(63, 67, 80, 1);
+    color: var(--center-channel-color, #3f4350);
     padding-top: 0;
 }
 
@@ -28,7 +28,7 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
-    color: rgba(63, 67, 80, 0.72);
+    color: rgba(var(--center-channel-color-rgb, 63, 67, 80), 0.72);
 }
 
 %academy-radio {
@@ -120,7 +120,7 @@
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
-    color: rgba(63, 67, 80, 1);
+    color: var(--center-channel-color, #3f4350);
 }
 
 .AcademyUserAccessSetting__list .AcademyUserAccessSetting__help {
@@ -170,7 +170,7 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
-    color: rgba(63, 67, 80, 0.72);
+    color: rgba(var(--center-channel-color-rgb, 63, 67, 80), 0.72);
 }
 
 .AcademyUserAccessSetting__requires {
@@ -179,7 +179,7 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
-    color: rgba(63, 67, 80, 0.72);
+    color: rgba(var(--center-channel-color-rgb, 63, 67, 80), 0.72);
 
     svg {
         display: inline-block;
