@@ -1,12 +1,14 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
+import {selectIsTeamOrSystemAdmin} from 'client/admin_role';
 import {fetchAllProgress} from 'client/progress';
 import type {ProgressRecord} from 'client/progress';
 import type {Audience} from 'content/types';
 import {useAvailableGuides} from 'hooks/use_available_guides';
 import {navigateToChannels} from 'navigation';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
+import {useSelector} from 'react-redux';
 
 import GuideCard, {guideCardCta} from 'components/academy/guide_card';
 import HeaderProgress from 'components/academy/header_progress';
@@ -30,6 +32,7 @@ function completedCount(rec: ProgressRecord | undefined, moduleCount: number) {
 
 export default function CatalogPage() {
     const {guides: availableGuides, canSeeAdminGuides} = useAvailableGuides();
+    const showCertification = useSelector(selectIsTeamOrSystemAdmin);
     const [filter, setFilter] = useState<Filter>('all');
     const [progress, setProgress] = useState<Record<string, ProgressRecord>>({});
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -54,12 +57,18 @@ export default function CatalogPage() {
         };
     }, []);
 
+    const hasAdminGuides = useMemo(
+        () => availableGuides.some((g) => g.audiences.includes('admin')),
+        [availableGuides],
+    );
+    const showAudienceFilters = canSeeAdminGuides && hasAdminGuides;
+
     const guides = useMemo(() => {
-        if (filter === 'all') {
+        if (!showAudienceFilters || filter === 'all') {
             return availableGuides;
         }
         return availableGuides.filter((g) => g.audiences.includes(filter));
-    }, [filter, availableGuides]);
+    }, [showAudienceFilters, filter, availableGuides]);
 
     const completedGuides = availableGuides.filter((g) => progress[g.id]?.everCompleted).length;
     const progressPct = availableGuides.length ? Math.round((completedGuides / availableGuides.length) * 100) : 0;
@@ -143,7 +152,7 @@ export default function CatalogPage() {
                 </header>
 
                 <div className='academy-catalog__content'>
-                    {canSeeAdminGuides && (
+                    {showAudienceFilters && (
                         <div className='academy-catalog__toolbar'>
                             <div className='academy-catalog__label'>{'Available guides'}</div>
                             <div
@@ -184,34 +193,37 @@ export default function CatalogPage() {
                         </div>
                     )}
 
-                    {/* eslint-disable-next-line @mattermost/use-external-link -- plugins cannot import host ExternalLink */}
-                    <a
-                        className='academy-catalog__cert'
-                        href='https://certifications.mattermost.com/'
-                        target='_blank'
-                        rel='noopener noreferrer'
-                    >
-                        <span className='academy-catalog__cert-icon'>
-                            <AcademyIcon
-                                name='star'
-                                size={22}
-                            />
-                        </span>
-                        <span className='academy-catalog__cert-copy'>
-                            <span className='academy-catalog__cert-title'>
-                                {'Earn a recognized Mattermost technical certification'}
+                    {showCertification && (
+
+                        // eslint-disable-next-line @mattermost/use-external-link -- plugins cannot import host ExternalLink
+                        <a
+                            className='academy-catalog__cert'
+                            href='https://certifications.mattermost.com/'
+                            target='_blank'
+                            rel='noopener noreferrer'
+                        >
+                            <span className='academy-catalog__cert-icon'>
+                                <AcademyIcon
+                                    name='star'
+                                    size={22}
+                                />
                             </span>
-                            <span className='academy-catalog__cert-desc'>
-                                {'Build and validate the technical skills needed to deploy, configure, and administer Mattermost for mission-critical collaboration.'}
+                            <span className='academy-catalog__cert-copy'>
+                                <span className='academy-catalog__cert-title'>
+                                    {'Earn a recognized Mattermost technical certification'}
+                                </span>
+                                <span className='academy-catalog__cert-desc'>
+                                    {'Build and validate the technical skills needed to deploy, configure, and administer Mattermost for mission-critical collaboration.'}
+                                </span>
                             </span>
-                        </span>
-                        <span className='academy-catalog__cert-external'>
-                            <AcademyIcon
-                                name='open-in-new'
-                                size={16}
-                            />
-                        </span>
-                    </a>
+                            <span className='academy-catalog__cert-external'>
+                                <AcademyIcon
+                                    name='open-in-new'
+                                    size={16}
+                                />
+                            </span>
+                        </a>
+                    )}
                 </div>
             </div>
         </div>

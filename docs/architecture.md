@@ -55,7 +55,7 @@ flowchart LR
 ## 3. Key features
 
 - **Interactive guides** — Modules with screenshots, tips, variants, checklists, command lists, and optional tiers.
-- **Catalog** — Full-screen `/academy` with audience filters (end-user / admin / all). Admin-audience guides are hidden from non-admins unless Test Mode is on.
+- **Catalog** — Full-screen `/academy` with audience filters (end-user / admin / all). Admin-audience guides are hidden from non-admins unless Test Mode is on, and the filters are hidden when no admin guide is available. The technical certification banner shows only to system admins and team admins.
 - **RHS catalog** — Compact catalog with progress; typically opened from the apps bar.
 - **Progress** — Per-module completion, continue vs review, “ever completed” even if a guide’s modules later change.
 - **Badges** — Earned on guide finish; optional display on profile popovers.
@@ -67,7 +67,7 @@ flowchart LR
 **Shipped guides on master**
 
 - End-user: Collaboration Basics, Productivity Tips, AI Acceleration with Agents, Advanced Search Techniques, Project Tracking with Boards, Workflow Automation with Playbooks.
-- Admin: Upgrading Mattermost.
+- Admin: none.
 
 **In-product routes** (SPA under `/academy`, not plugin APIs): catalog; `/guides/:id` (resume); `/guides/:id/modules/:moduleId` (lesson); `/guides/:id/done` (badge).
 

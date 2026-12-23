@@ -1,19 +1,18 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
 
-import {PLUGIN_IDS} from 'content/plugins';
 import type {Guide} from 'content/types';
 
 const advancedSearch: Guide = {
     id: 'advanced-search',
     title: 'Advanced Search Techniques',
     heroTitle: 'Advanced Search Techniques',
-    subtitle: 'Search filters, precision syntax, file search, and AI semantic search to find the right message in seconds.',
-    description: 'Search filters, precision syntax, file search, and AI semantic search to find the right message in seconds.',
+    subtitle: 'Search filters, precision syntax, file search, and saved messages to find the right message in seconds.',
+    description: 'Search filters, precision syntax, file search, and saved messages to find the right message in seconds.',
     icon: 'search-list',
     audiences: ['end-user'],
     doneTitle: 'You can find anything in Mattermost',
-    doneSummary: 'You\'ve covered search scope, filters, precision syntax, file search, and semantic search. Keep the full reference handy:',
+    doneSummary: 'You\'ve covered search scope, filters, precision syntax, file search, and saved messages. Keep the full reference handy:',
     doneLinks: [
         {label: 'Search for messages', href: 'https://docs.mattermost.com/end-user-guide/collaborate/search-for-messages.html'},
         {label: 'Save and pin messages', href: 'https://docs.mattermost.com/end-user-guide/collaborate/save-pin-messages.html'},
@@ -280,33 +279,6 @@ const advancedSearch: Guide = {
                         file: 'search-saved-messages.webp',
                         alt: 'The pointer on the Save icon in a message\'s hover toolbar',
                     },
-                },
-            ],
-        },
-        {
-            id: 'semantic-search',
-            navTitle: 'AI Search',
-            icon: 'robot-happy',
-            minutes: 2,
-            requiresPlugins: [PLUGIN_IDS.agents],
-            title: 'Search in plain language with AI',
-            summary: 'Semantic search matches on meaning rather than on exact words, so you can ask a question instead of guessing which keywords someone used.',
-            steps: [
-                {
-                    title: 'Switch the search pane to Agents',
-                    description: 'Open the <strong>Search</strong> pane and select the <strong>Agents</strong> option to run a semantic search instead of a keyword search.',
-                },
-                {
-                    title: 'Ask a full question',
-                    description: 'Type what you are looking for the way you would ask a colleague — for example, <code>what did we decide about the pricing change?</code> You do not need modifiers, quotation marks, or exact wording.',
-                },
-                {
-                    title: 'Know which search to reach for',
-                    description: 'Use keyword search and modifiers when you know a specific term, sender, channel, or date. Use semantic search when you remember the <strong>topic</strong> of a discussion but not the words anyone used.',
-                },
-                {
-                    title: 'Go further with Agents',
-                    description: 'Semantic search is one part of what Agents can do. The <a href="/academy/guides/ai-quick-start">AI Acceleration with Agents</a> guide covers thread and channel summaries, call summaries, message rewrites, and custom agents.',
                 },
             ],
         },

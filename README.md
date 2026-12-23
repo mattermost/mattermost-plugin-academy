@@ -11,7 +11,7 @@ Short, interactive walk-through guides that help end-users and admins get more d
 - **Interactive guides**: Step-by-step modules with screenshots and in-product walk-throughs
 - **Badges**: Earn a badge when you finish a guide; optionally show badges on user profiles
 - **Progress tracking**: Per-guide and module completion, with continue / review flows
-- **Audience filters**: Browse guides for end-users, admins, or everyone
+- **Audience filters**: Browse guides for end-users, admins, or everyone when admin guides are available
 - **Access controls**: Admins choose who can use Academy and which guides are available
 - **Completion reporting**: System Console charts and export for guide completion over time
 - **Deep integration**: Entry points in the product switcher, apps bar, help menu, and `/academy` slash command
@@ -23,13 +23,9 @@ Short, interactive walk-through guides that help end-users and admins get more d
 - **[Collaboration Basics](webapp/src/content/guides/mattermost_basics.ts)**: Channel organization, composing, formatting, and threaded replies
 - **[Productivity Tips](webapp/src/content/guides/productivity_tips.ts)**: Keyboard shortcuts, slash commands, scheduled messages, priority, notifications, and finding messages again
 - **[AI Acceleration with Agents](webapp/src/content/guides/ai_quick_start.ts)**: Chat, summaries, calls, search, rewrites, and custom agents
-- **[Advanced Search Techniques](webapp/src/content/guides/advanced_search.ts)**: Search filters, precision syntax, file search, and AI semantic search
+- **[Advanced Search Techniques](webapp/src/content/guides/advanced_search.ts)**: Search filters, precision syntax, file search, and saved messages
 - **[Project Tracking with Boards](webapp/src/content/guides/boards.ts)**: Boards, cards, properties, views, and channel links
 - **[Workflow Automation with Playbooks](webapp/src/content/guides/playbooks.ts)**: Checklists, status updates, playbook setup, and retrospectives
-
-### Admin
-
-- **[Upgrading Mattermost](webapp/src/content/guides/update_guide.ts)**: Release tracks, upgrade paths, pre-flight checks, verification, and rollback
 
 ### System Requirements
 

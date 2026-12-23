@@ -309,38 +309,38 @@
         "boards-kanban": {
             "guide": "boards",
             "file": "boards-kanban.webp",
-            "width": 1680,
+            "width": 1670,
             "height": 1040,
-            "bytes": 57526,
+            "bytes": 68488,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-sidebar": {
             "guide": "boards",
             "file": "boards-sidebar.webp",
             "width": 480,
-            "height": 904,
-            "bytes": 25480,
+            "height": 892,
+            "bytes": 36740,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-card-detail": {
             "guide": "boards",
             "file": "boards-card-detail.webp",
-            "width": 1574,
-            "height": 622,
-            "bytes": 36628,
+            "width": 1454,
+            "height": 660,
+            "bytes": 28314,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-share-dialog": {
             "guide": "boards",
             "file": "boards-share-dialog.webp",
             "width": 900,
-            "height": 417,
-            "bytes": 14894,
+            "height": 422,
+            "bytes": 15498,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "slash-command-picker": {
             "guide": "productivity-tips",
@@ -357,15 +357,6 @@
             "width": 1642,
             "height": 586,
             "bytes": 22840,
-            "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
-        },
-        "about-mattermost": {
-            "guide": "update-guide",
-            "file": "about-mattermost.webp",
-            "width": 900,
-            "height": 425,
-            "bytes": 24156,
             "server": "local",
             "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
         },
@@ -544,19 +535,19 @@
             "guide": "playbooks",
             "file": "pb-timeline.webp",
             "width": 798,
-            "height": 730,
-            "bytes": 35442,
-            "server": "revive-trial-journey.test.mattermost.cloud",
-            "serverVersion": "11.5.0.22670928926.2aca1410987985a79ed5cd6e3f40a72653fb2004e0790df20508ce1ce836b22f.true"
+            "height": 800,
+            "bytes": 39572,
+            "server": "local",
+            "serverVersion": "12.2.0"
         },
         "pb-retrospective": {
             "guide": "playbooks",
             "file": "pb-retrospective.webp",
             "width": 1386,
-            "height": 940,
-            "bytes": 45844,
-            "server": "revive-trial-journey.test.mattermost.cloud",
-            "serverVersion": "11.5.0.22670928926.2aca1410987985a79ed5cd6e3f40a72653fb2004e0790df20508ce1ce836b22f.true"
+            "height": 746,
+            "bytes": 58762,
+            "server": "local",
+            "serverVersion": "12.2.0"
         },
         "pb-run-channel": {
             "guide": "playbooks",
@@ -624,92 +615,65 @@
         "boards-card-properties": {
             "guide": "boards",
             "file": "boards-card-properties.webp",
-            "width": 1200,
-            "height": 820,
-            "bytes": 26154,
+            "width": 960,
+            "height": 732,
+            "bytes": 24182,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-view-menu": {
             "guide": "boards",
             "file": "boards-view-menu.webp",
-            "width": 1366,
-            "height": 756,
-            "bytes": 18842,
+            "width": 972,
+            "height": 510,
+            "bytes": 15610,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-view-table": {
             "guide": "boards",
             "file": "boards-view-table.webp",
-            "width": 1680,
+            "width": 1640,
             "height": 840,
-            "bytes": 70470,
+            "bytes": 77792,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
-        },
-        "boards-view-gallery": {
-            "guide": "boards",
-            "file": "boards-view-gallery.webp",
-            "width": 1680,
-            "height": 660,
-            "bytes": 48180,
-            "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-view-calendar": {
             "guide": "boards",
             "file": "boards-view-calendar.webp",
-            "width": 1680,
-            "height": 840,
-            "bytes": 30810,
+            "width": 1656,
+            "height": 826,
+            "bytes": 52836,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-card-link": {
             "guide": "boards",
             "file": "boards-card-link.webp",
-            "width": 1120,
-            "height": 710,
-            "bytes": 47600,
+            "width": 1012,
+            "height": 698,
+            "bytes": 34796,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
-        },
-        "boards-product-menu": {
-            "guide": "boards",
-            "file": "boards-product-menu.webp",
-            "width": 572,
-            "height": 434,
-            "bytes": 13434,
-            "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-find-boards": {
             "guide": "boards",
             "file": "boards-find-boards.webp",
             "width": 900,
-            "height": 414,
-            "bytes": 13272,
+            "height": 495,
+            "bytes": 17814,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "boards-template-picker": {
             "guide": "boards",
             "file": "boards-template-picker.webp",
             "width": 1140,
-            "height": 990,
-            "bytes": 68502,
+            "height": 963,
+            "bytes": 59602,
             "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
-        },
-        "boards-template-from-board": {
-            "guide": "boards",
-            "file": "boards-template-from-board.webp",
-            "width": 914,
-            "height": 938,
-            "bytes": 31466,
-            "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
+            "serverVersion": "12.2.0"
         },
         "scheduled-message-menu": {
             "guide": "productivity-tips",

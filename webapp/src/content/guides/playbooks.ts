@@ -158,17 +158,8 @@ const playbooks: Guide = {
                     description: 'Hover a task and select the calendar icon to set a due date. Dates can be typed in plain language, such as <strong>in two hours</strong>, or numerically, such as <strong>15 March 2026</strong>. You can also sort the run overview by due date.',
                 },
                 {
-                    title: 'Skip what does not apply',
-                    description: 'Not every task fits every run. Skip a task rather than checking it off, so the record shows the step was deliberately set aside instead of completed. Unskip it if circumstances change.',
-                },
-                {
                     title: 'Let task actions close tasks for you',
                     description: 'A task can be configured to complete itself when specific text appears in the run — for example a deploy bot posting <strong>rollout complete</strong>. The match is set up on the playbook and looks for any of the words you provide, so prefer a distinctive phrase over single common words.',
-                },
-                {
-                    title: 'Track your own work across runs',
-                    description: 'Type <strong>/playbook todo</strong> for a refreshed list of the tasks assigned to you. For a fuller view, open the task inbox from the header of the Playbooks page — it lists every task assigned to you across active runs, sorted by due date, where you can complete, skip, reassign, or reschedule them.',
-                    tip: 'The Playbooks bot also sends a daily digest listing your outstanding tasks and any status updates you owe.',
                 },
             ],
         },
@@ -200,10 +191,6 @@ const playbooks: Guide = {
                 {
                     title: 'Broadcast to stakeholders',
                     description: 'If the playbook defines broadcast channels, the Playbooks bot copies each status update into them. Stakeholders can follow a quiet broadcast channel instead of joining the busy run channel. Editing or deleting the original update does not change the broadcast copy.',
-                },
-                {
-                    title: 'Ask for an update',
-                    description: 'If you need to know where a run stands, open the run details page, select the menu next to <strong>Post update</strong>, then select <strong>Request update</strong>. The owner is notified that an update has been requested.',
                 },
                 {
                     title: 'Finish the run',
@@ -269,7 +256,7 @@ const playbooks: Guide = {
                     description: 'Open <strong>Channel Actions</strong> from the channel menu, enter a keyword, and choose the playbook it should offer. The keyword can be a word or a phrase that appears in a message — <strong>SEV1</strong>, <strong>outage</strong>, or <strong>deploy failed</strong>. When someone posts it, Mattermost prompts to start that playbook.',
                     media: {
                         type: 'image',
-                        file: 'triggers-step1-9e6405dce4.svg',
+                        file: 'pb-triggers.webp',
                         alt: 'Channel Actions modal showing a keyword trigger with Prompt to run a playbook enabled',
                     },
                 },
@@ -293,7 +280,7 @@ const playbooks: Guide = {
                     media: {
                         type: 'image',
                         file: 'pb-retrospective.webp',
-                        alt: 'A completed retrospective report for a run',
+                        alt: 'A retrospective report being written, with a summary, root cause, and action items',
                     },
                 },
                 {
@@ -302,7 +289,7 @@ const playbooks: Guide = {
                     media: {
                         type: 'image',
                         file: 'pb-timeline.webp',
-                        alt: 'The run timeline, recording status updates, a task assignment, and a slash command in order',
+                        alt: 'The run timeline, recording a checked-off task, a status update, a slash command, and an assignee change',
                     },
                 },
                 {
@@ -312,6 +299,11 @@ const playbooks: Guide = {
                 {
                     title: 'Record metrics',
                     description: 'Metrics are enabled alongside retrospectives and defined on the playbook as numeric, time, or value inputs. Enter a value for each metric in the run\'s retrospective section. Values stay editable until you publish.',
+                    media: {
+                        type: 'image',
+                        file: 'pb-metrics.webp',
+                        alt: 'Retrospective metrics being filled in: time to contain, cost of response, and accounts affected, each shown with its target',
+                    },
                 },
                 {
                     title: 'Compare runs over time',

@@ -1333,33 +1333,10 @@ export const SHOTS = [
     /* ================= boards ================= */
 
     {
-        id: 'boards-product-menu',
-        guide: 'boards',
-        module: 'opening-boards',
-        alt: 'The product menu open in the top-left corner, with the pointer on Boards',
-
-        // The menu's button and its list of products, cut after the last product: the edition
-        // notice below them is not the step.
-        clip: {
-            // The list, not `#product-switcher-menu`: that is a zero-height wrapper, never visible.
-            of: ['#product_switch_menu', '#product-switcher-menu-dropdown'],
-            isolate: true,
-            bottomOf: '#product-menu-item-mattermost-ai',
-        },
-        async setup(page, {channelURL}) {
-            await page.goto(channelURL('ops-bridge'));
-            await settle(page);
-            await page.locator('#product_switch_menu').click();
-            await page.locator('#product-menu-item-focalboard').waitFor({state: 'visible'});
-            await page.locator('#product-menu-item-focalboard').hover();
-            await settleMenu(page);
-        },
-    },
-    {
         id: 'boards-sidebar',
         guide: 'boards',
-        module: 'opening-boards',
-        alt: 'The Boards sidebar, with five boards filed into Planning and Platform categories',
+        module: 'create-a-board',
+        alt: 'The Boards sidebar, with boards filed into Incident response and Security projects categories, and one board expanded to show its Board, Calendar, and Table views',
 
         // From Find boards down to the end of the Platform category. Below it is the default
         // Boards category, empty once everything is filed — nothing the step needs.
@@ -1373,7 +1350,7 @@ export const SHOTS = [
     {
         id: 'boards-find-boards',
         guide: 'boards',
-        module: 'opening-boards',
+        module: 'boards-and-views',
         alt: 'The Find Boards dialog, matching board names as you type',
 
         // The dialog down to its last match; the rest of it is empty list.
@@ -1413,35 +1390,9 @@ export const SHOTS = [
         },
     },
     {
-        id: 'boards-template-from-board',
-        guide: 'boards',
-        module: 'create-a-board',
-        alt: 'A board\'s options menu in the sidebar, with the pointer on New template from board',
-
-        // The Platform category and the menu, isolated from the board the menu falls over. The
-        // sidebar runs on behind the menu rather than stopping at the category's last board.
-        clip: {
-            of: ['.Sidebar', '.Sidebar .Menu .menu-contents'],
-            isolate: true,
-            topOf: `.${CLIP_TARGET}`,
-            bottomOf: '.Sidebar .Menu .menu-contents',
-        },
-        async setup(page, {boardURL}) {
-            await page.goto(boardURL());
-            await settleBoard(page);
-
-            const item = page.locator('.SidebarBoardItem').filter({hasText: 'Bug Triage'}).first();
-            await markForClip(page.locator('.SidebarCategory').filter({hasText: 'Bug Triage'}).first());
-            await item.hover();
-            await item.locator('.MenuWrapper').last().click();
-            await page.getByText('New template from board').first().hover();
-            await settleMenu(page);
-        },
-    },
-    {
         id: 'boards-kanban',
         guide: 'boards',
-        module: 'cards-and-properties',
+        module: 'boards-and-views',
         alt: 'A board in the Kanban layout, with cards grouped into Backlog, In progress, and In review columns',
 
         // The board's first three columns. The whole board is 1190px wide, which the guide would
@@ -1458,7 +1409,7 @@ export const SHOTS = [
         module: 'cards-and-properties',
         alt: 'A card\'s description built from blocks: text, a divider, a heading, and checkboxes',
 
-        // The description and nothing above it. "Write the description" names Text, Divider and
+        // The description and nothing above it. "Add a card and build its description" names Text, Divider and
         // Checkbox blocks, and seed.js builds this card's description from all three.
         // `.octo-content` is the blocks themselves, without the Add content row under them.
         clip: {of: '.Dialog .CardDetail.content-blocks .octo-content', pad: 8},
@@ -1483,7 +1434,7 @@ export const SHOTS = [
         id: 'boards-card-properties',
         guide: 'boards',
         module: 'cards-and-properties',
-        alt: 'A card\'s properties: select, person, date, number, multi-select, URL and checkbox values',
+        alt: 'A card\'s properties: status, priority, owner, area, accounts affected, a reference link, and a checkbox toggle',
 
         // The property list. Values sit in the left part of a wide column, so the empty right
         // side is trimmed.
@@ -1500,35 +1451,33 @@ export const SHOTS = [
     {
         id: 'boards-view-menu',
         guide: 'boards',
-        module: 'views',
-        alt: 'The view menu in the board header, with Add view open on Board, Table, Gallery and Calendar',
+        module: 'boards-and-views',
+        alt: 'The view menu in the board header',
+        caption: 'Add a view',
 
-        // The view selector, its menu and the Add view submenu, isolated from the cards both
-        // menus fall over.
+        // The view selector and its menu, isolated from the cards the menu falls over.
         clip: {of: ['.ViewHeader .viewSelector', '.ViewHeader .viewSelector .Menu .menu-contents'], all: true, isolate: true},
         async setup(page, {boardURL}) {
             await page.goto(boardURL());
             await settleBoard(page);
             await page.locator('.ViewHeader .viewSelector .MenuWrapper').first().click();
-            await page.getByText('Add view', {exact: false}).first().hover();
-            await page.locator('.SubMenu').getByText('Calendar').waitFor({state: 'visible'});
+            await page.locator('.ViewHeader .viewSelector').getByText('Add view').waitFor({state: 'visible'});
             await settleMenu(page);
         },
     },
     ...[
         {view: 'table', caption: 'Table', alt: 'The Table layout: a row per card, a column per property', ready: '.TableRow'},
-        {view: 'gallery', caption: 'Gallery', alt: 'The Gallery layout: each card shown by the first image attached to it', ready: '.GalleryCard'},
-        {view: 'calendar', caption: 'Calendar', alt: 'The Calendar layout: cards placed on their due dates', ready: '.fc-daygrid-event, .fc-event'},
+        {view: 'calendar', caption: 'Calendar', alt: 'The Calendar layout: cards placed on the calendar by date', ready: '.fc-daygrid-event, .fc-event'},
     ].map(({view, caption, alt, ready}) => ({
         id: `boards-view-${view}`,
         guide: 'boards',
-        module: 'views',
+        module: 'boards-and-views',
         alt,
         caption,
 
-        // Three of the four layouts, shown together under "Pick a layout"; the Kanban board is
-        // already pictured in "Add a card". From the view header down, cut to the guide's column.
-        clip: {of: '.BoardComponent', topOf: '.ViewHeader', maxHeight: view === 'gallery' ? 330 : 420, maxWidth: 840},
+        // Three of the four layouts, shown together under "Switch views over the same cards"; the
+        // Kanban board is already pictured in "What a board does". From the view header down, cut to the guide's column.
+        clip: {of: '.BoardComponent', topOf: '.ViewHeader', maxHeight: 420, maxWidth: 840},
         async setup(page, {boardURL}) {
             await page.goto(boardURL(view));
             await page.locator('.BoardComponent').waitFor({state: 'visible', timeout: 40000});
@@ -1627,31 +1576,6 @@ export const SHOTS = [
             await page.keyboard.type('/inv');
             await page.locator('#suggestionList').waitFor({state: 'visible', timeout: 15000});
             await page.waitForTimeout(900);
-        },
-    },
-
-    /* ================= Upgrading Mattermost ================= */
-
-    {
-        id: 'about-mattermost',
-        guide: 'update-guide',
-        module: 'know-your-track',
-        alt: 'The About Mattermost dialog, showing the server version and database schema version',
-
-        // Cropped above the "Hostname:" row, which starts 285px down and prints the machine
-        // that took the screenshot. The version and schema rows sit above it.
-        // assertNoOperatorIdentity fails this shot if that row lands in frame.
-        clip: {of: '.modal-content', maxHeight: 283},
-        scale: MODAL_SCALE,
-        async setup(page, {channelURL}) {
-            await page.goto(channelURL('ops-bridge'));
-            await settle(page);
-
-            await page.locator('#product_switch_menu').click();
-            await page.getByText(/About Mattermost/i).first().click();
-            await page.locator('.modal-content').first().waitFor({state: 'visible', timeout: 20000});
-            await page.waitForTimeout(1200);
-            await page.mouse.move(0, 0);
         },
     },
 
@@ -1776,7 +1700,7 @@ export const SHOTS = [
         guide: 'playbooks',
         module: 'retrospectives',
         source: 'remote',
-        alt: 'The run timeline, recording status updates, a task assignment, and a slash command in order',
+        alt: 'The run timeline, recording a checked-off task, a status update, a slash command, and an assignee change',
 
         // Down to the end of the last event; the element runs on past it as empty space.
         clip: {of: "[data-testid='rhs-timeline']", maxHeight: 365},
@@ -1791,7 +1715,7 @@ export const SHOTS = [
         guide: 'playbooks',
         module: 'retrospectives',
         source: 'remote',
-        alt: 'A completed retrospective report for a run',
+        alt: 'A retrospective report being written, with a summary, root cause, and action items',
         clip: {of: "[data-testid='run-retrospective-section']", maxHeight: 470},
         async setup(page, {playbooksURL}) {
             await page.goto(playbooksURL(`/runs/${PB.runId}`));
@@ -1956,8 +1880,7 @@ export const SHOTS = [
      * route; see "Licence-gated plugin UI" in README.md. On a server without either, these shots
      * fail on a missing button rather than photographing a screen without it.
      *
-     * Still out of reach: Summarize Calls (the Calls plugin, and ffmpeg for transcription) and
-     * semantic search (an embeddings provider, and pgvector in the database).
+     * Still out of reach: Summarize Calls (the Calls plugin, and ffmpeg for transcription).
      */
 
     {

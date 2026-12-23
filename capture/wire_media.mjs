@@ -105,17 +105,14 @@ const GUIDES = {
     boards: {
         file: 'boards.ts',
         steps: {
-            'Open Boards from the product menu': 'boards-product-menu',
-            'Organize your sidebar': 'boards-sidebar',
-            'Jump straight to a board': 'boards-find-boards',
-            'Open the template picker': 'boards-template-picker',
-            'Turn a board you like into a template': 'boards-template-from-board',
-            'Add a card': 'boards-kanban',
-            'Write the description': 'boards-card-detail',
-            'Add properties': 'boards-card-properties',
-            'Add a view': 'boards-view-menu',
-            'Pick a layout': ['boards-view-table', 'boards-view-gallery', 'boards-view-calendar'],
-            'Open the Share dialog': 'boards-share-dialog',
+            'What a board does': 'boards-kanban',
+            'Switch views over the same cards': ['boards-view-menu', 'boards-view-table', 'boards-view-calendar'],
+            'Find boards across your team': 'boards-find-boards',
+            'Start from a template': 'boards-template-picker',
+            'Organize boards into sidebar categories': 'boards-sidebar',
+            'Add a card and build its description': 'boards-card-detail',
+            'Add board-wide properties': 'boards-card-properties',
+            'Set team access and individual roles': 'boards-share-dialog',
             'Share a link to a board or a card': 'boards-card-link',
         },
     },
@@ -141,19 +138,6 @@ const GUIDES = {
             'Build the checklist first': 'pb-playbook-editor',
             'Write the retrospective report': 'pb-retrospective',
             'Use the timeline as your source of truth': 'pb-timeline',
-        },
-    },
-    /**
-     * Two steps, out of 31, and both are the same dialog — which genuinely is the screen both
-     * point at. Update Guide is mostly CLI and process: backups, schema migrations, rollbacks.
-     * The pre-flight items that *would* suit a screenshot (plugin versions, PostgreSQL) are
-     * `ChecklistItem`s rather than `Step`s, and ChecklistItem has no `media` field.
-     */
-    'update-guide': {
-        file: 'update_guide.ts',
-        steps: {
-            'Find the version you are running': 'about-mattermost',
-            'Confirm the version and schema version': 'about-mattermost',
         },
     },
     /**

@@ -7,7 +7,6 @@ import boards from 'content/guides/boards';
 import mattermostBasics from 'content/guides/mattermost_basics';
 import playbooks from 'content/guides/playbooks';
 import productivityTips from 'content/guides/productivity_tips';
-import updateGuide from 'content/guides/update_guide';
 import type {Guide, Module, Step, StepMedia} from 'content/types';
 import manifest from 'manifest';
 
@@ -23,7 +22,6 @@ export const GUIDES: Record<string, Guide> = {
     [advancedSearch.id]: advancedSearch,
     [boards.id]: boards,
     [playbooks.id]: playbooks,
-    [updateGuide.id]: updateGuide,
 };
 
 export const GUIDE_LIST: Guide[] = Object.values(GUIDES);

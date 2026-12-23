@@ -35,17 +35,15 @@
       {"id": "search-filters"},
       {"id": "precision"},
       {"id": "file-search"},
-      {"id": "channels-mentions-saved"},
-      {"id": "semantic-search", "requiresPlugins": ["mattermost-ai"]}
+      {"id": "channels-mentions-saved"}
     ]
   },
   "boards": {
     "requiresPlugins": ["focalboard"],
     "modules": [
-      {"id": "opening-boards"},
+      {"id": "boards-and-views"},
       {"id": "create-a-board"},
       {"id": "cards-and-properties"},
-      {"id": "views"},
       {"id": "sharing-and-linking"}
     ]
   },
@@ -59,16 +57,6 @@
       {"id": "building-a-playbook"},
       {"id": "triggers"},
       {"id": "retrospectives"}
-    ]
-  },
-  "update-guide": {
-    "modules": [
-      {"id": "know-your-track"},
-      {"id": "plan-the-path"},
-      {"id": "pre-flight"},
-      {"id": "running-it"},
-      {"id": "verify-and-roll-back"},
-      {"id": "what-you-unlocked"}
     ]
   }
 }

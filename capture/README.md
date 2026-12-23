@@ -430,15 +430,9 @@ MM_ADMIN_TOKEN=... node setup_agents.mjs
   renderer can choose between them would only add unused binaries.
 - **No annotation layer.** Callout arrows and rings are meant to live as data over the image, not
   be drawn into it. That also comes from `scene-media`.
-- **AI search** (both guides' AI Search step) needs Agents' embedding search, which the plugin
-  reports only when it is configured with an embeddings provider and pgvector is in the database.
-  Neither the local server nor the test server has it (`/plugins/mattermost-ai/ai_bots` returns
-  `searchEnabled: false`). When it does, capture it once and `copyTo: ['advanced-search']`.
 - **Summarize Calls** needs a call recording and its transcription. The test server has Calls, but
   an older Agents (1.2.2) than the rest of the AI guide, and recording a call there is a real write
   to a shared server.
-- **About Mattermost reads "Server Version: dev".** True of a dev build, and not what an admin
-  upgrading sees. Capturing that one shot from a real server would fix it.
 
 ## Licence-gated plugin UI
 

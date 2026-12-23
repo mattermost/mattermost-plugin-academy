@@ -18,7 +18,6 @@
 
 import {randomBytes} from 'node:crypto';
 
-import sharp from 'sharp';
 
 export const BOARD = {
     title: 'Platform Roadmap',
@@ -101,50 +100,12 @@ const CARDS = [
         owner: 'alex.lindman', due: 9, estimate: '5', tags: ['otagci0000000000000000000', 'otaginfra0000000000000000'],
         spec: 'https://example.com/specs/deploy-pipeline', reviewed: true,
     },
-    {title: 'Add rollback automation', icon: '🧯', status: 'ostatusprogress0000000000', priority: 'opriorityhigh000000000000', owner: 'maya.kessler', due: 14, estimate: '3', tags: ['otaginfra0000000000000000'], art: 'flow'},
-    {title: 'Snapshot before every migration', icon: '🗃️', status: 'ostatusreview000000000000', priority: 'oprioritymedium0000000000', owner: 'jordan.reyes', due: 6, estimate: '2', art: 'snapshots'},
-    {title: 'Document the on-call runbook', icon: '📓', status: 'ostatusbacklog00000000000', priority: 'oprioritymedium0000000000', owner: 'maya.kessler', due: 21, estimate: '1', tags: ['otagdocs00000000000000000'], art: 'doc'},
-    {title: 'Trim the smoke test suite', icon: '🧪', status: 'ostatusbacklog00000000000', priority: 'oprioritylow0000000000000', due: 23, tags: ['otagci0000000000000000000'], art: 'bars'},
-    {title: 'Move error tracking off the legacy host', icon: '📉', status: 'ostatusdone00000000000000', priority: 'oprioritymedium0000000000', owner: 'jordan.reyes', due: 2, art: 'line'},
+    {title: 'Add rollback automation', icon: '🧯', status: 'ostatusprogress0000000000', priority: 'opriorityhigh000000000000', owner: 'maya.kessler', due: 14, estimate: '3', tags: ['otaginfra0000000000000000']},
+    {title: 'Snapshot before every migration', icon: '🗃️', status: 'ostatusreview000000000000', priority: 'oprioritymedium0000000000', owner: 'jordan.reyes', due: 6, estimate: '2'},
+    {title: 'Document the on-call runbook', icon: '📓', status: 'ostatusbacklog00000000000', priority: 'oprioritymedium0000000000', owner: 'maya.kessler', due: 21, estimate: '1', tags: ['otagdocs00000000000000000']},
+    {title: 'Trim the smoke test suite', icon: '🧪', status: 'ostatusbacklog00000000000', priority: 'oprioritylow0000000000000', due: 23, tags: ['otagci0000000000000000000']},
+    {title: 'Move error tracking off the legacy host', icon: '📉', status: 'ostatusdone00000000000000', priority: 'oprioritymedium0000000000', owner: 'jordan.reyes', due: 2},
 ];
-
-/**
- * Invented illustrations for the cards' first image block. Gallery view "shows the first image
- * attached to each card", so a gallery of cards without one is a grid of blank tiles. Drawn here
- * rather than checked in, for the same reason as the file-search attachments.
- */
-const ART_INK = '#1c58d9';
-const ART_MUTED = '#c9ccd3';
-function cardArtSvg(kind) {
-    const frame = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270"><rect width="480" height="270" fill="#f4f6fa"/>${body}</svg>`;
-    const box = (x, label) => `<rect x="${x}" y="105" width="96" height="60" rx="8" fill="#ffffff" stroke="${ART_INK}" stroke-width="2"/>` +
-        `<text x="${x + 48}" y="141" font-family="Helvetica" font-size="15" fill="#3f4350" text-anchor="middle">${label}</text>`;
-    const arrow = (x) => `<path d="M${x} 135 h20 m-7 -6 l7 6 l-7 6" stroke="${ART_MUTED}" stroke-width="2" fill="none"/>`;
-    switch (kind) {
-    case 'flow':
-        return frame(box(36, 'Deploy') + arrow(138) + box(164, 'Check') + arrow(266) + box(292, 'Roll back').replace(ART_INK, '#d24b4e'));
-    case 'snapshots':
-        return frame([0, 1, 2].map((i) => {
-            const x = 110 + (i * 110);
-            return `<ellipse cx="${x}" cy="95" rx="40" ry="12" fill="#ffffff" stroke="${ART_INK}" stroke-width="2"/>` +
-                `<path d="M${x - 40} 95 v80 a40 12 0 0 0 80 0 v-80" fill="#ffffff" stroke="${ART_INK}" stroke-width="2"/>` +
-                `<text x="${x}" y="215" font-family="Helvetica" font-size="13" fill="#3f4350" text-anchor="middle">v${7 + i}.0</text>`;
-        }).join(''));
-    case 'doc':
-        return frame(`<rect x="150" y="30" width="180" height="210" rx="6" fill="#ffffff" stroke="${ART_MUTED}" stroke-width="2"/>` +
-            `<rect x="170" y="54" width="110" height="12" rx="3" fill="${ART_INK}"/>` +
-            [84, 104, 124, 144, 164, 184, 204].map((y, i) => `<rect x="170" y="${y}" width="${[140, 120, 132, 96, 140, 110, 70][i]}" height="7" rx="3" fill="${ART_MUTED}"/>`).join(''));
-    case 'bars':
-        return frame([92, 68, 74, 40, 30, 22].map((h, i) => `<rect x="${70 + (i * 60)}" y="${220 - (h * 1.8)}" width="36" height="${h * 1.8}" rx="3" fill="${i < 3 ? ART_MUTED : ART_INK}"/>`).join('') +
-            `<line x1="50" y1="220" x2="430" y2="220" stroke="${ART_MUTED}" stroke-width="2"/>`);
-    case 'line':
-        return frame(`<polyline points="50,70 110,90 170,80 230,150 290,185 350,195 430,200" fill="none" stroke="${ART_INK}" stroke-width="4" stroke-linejoin="round"/>` +
-            `<line x1="50" y1="220" x2="430" y2="220" stroke="${ART_MUTED}" stroke-width="2"/>`);
-    default:
-        throw new Error(`no card art "${kind}"`);
-    }
-}
-
 
 /** Noon UTC on `day` of the current month, as a Boards date value. */
 function dueValue(day) {
@@ -228,22 +189,6 @@ export class Boards {
     async boardsInTeam(teamId) {
         return this.req('GET', `/teams/${teamId}/boards`);
     }
-
-    /** Uploads an image to a board and returns its file id. Multipart, so not through `req`. */
-    async upload(teamId, boardId, name, buffer) {
-        const form = new FormData();
-        form.append('file', new Blob([buffer], {type: 'image/png'}), name);
-        const res = await fetch(`${this.siteURL}/plugins/focalboard/api/v2/teams/${teamId}/${boardId}/files`, {
-            method: 'POST',
-            headers: {Authorization: `Bearer ${this.token}`, 'X-Requested-With': 'XMLHttpRequest'},
-            body: form,
-        });
-        const text = await res.text();
-        if (!res.ok) {
-            throw new Error(`upload ${name} -> ${res.status}: ${text.slice(0, 200)}`);
-        }
-        return JSON.parse(text).fileId;
-    }
 }
 
 /**
@@ -318,8 +263,6 @@ const VIEWS = [
             columnWidths: {__title: 270, [STATUS.id]: 130, [PRIORITY.id]: 100, [OWNER.id]: 150, [DUE.id]: 120, [ESTIMATE.id]: 130},
         },
     },
-    // `__title` is Boards' own id for the card name; the gallery omits names without it.
-    {viewType: 'gallery', title: 'Gallery view', fields: {visiblePropertyIds: ['__title', STATUS.id, OWNER.id]}},
     {viewType: 'calendar', title: 'Calendar view', fields: {dateDisplayPropertyId: DUE.id, visiblePropertyIds: []}},
 ];
 
@@ -449,9 +392,6 @@ async function reconcileBoard(api, board, teamId, userId, log, people) {
     }
 
     blocks = await api.req('GET', `/boards/${board.id}/blocks?all=true`);
-    await reconcileArt(api, board, teamId, blocks, base, log);
-
-    blocks = await api.req('GET', `/boards/${board.id}/blocks?all=true`);
     const views = Object.fromEntries(blocks.filter((b) => b.type === 'view').map((b) => [b.fields.viewType, b.id]));
     const card = blocks.find((b) => b.type === 'card' && b.title === CARD_DESCRIPTION.card);
     if (!card) {
@@ -459,34 +399,6 @@ async function reconcileBoard(api, board, teamId, userId, log, people) {
     }
     await reconcileDescription(api, board, card, blocks, base, log);
     return {card: {id: card.id, viewId: views.board}, views};
-}
-
-/** Gives each card with `art` one image block, its first content. Uploaded once. */
-async function reconcileArt(api, board, teamId, blocks, base, log) {
-    let added = 0;
-    for (const spec of CARDS.filter((c) => c.art)) {
-        const card = blocks.find((b) => b.type === 'card' && b.title === spec.title);
-        if (!card || blocks.some((b) => b.type === 'image' && b.parentId === card.id)) {
-            continue;
-        }
-        const png = await sharp(Buffer.from(cardArtSvg(spec.art))).png().toBuffer();
-        const fileId = await api.upload(teamId, board.id, `${spec.art}.png`, png);
-        const [image] = await api.req('POST', `/boards/${board.id}/blocks?disable_notify=true`, [{
-            ...base(),
-            id: newId('i'),
-            parentId: card.id,
-            type: 'image',
-            title: '',
-            fields: {fileId},
-        }]);
-        await api.req('PATCH', `/boards/${board.id}/blocks/${card.id}?disable_notify=true`, {
-            updatedFields: {contentOrder: [image.id, ...(card.fields.contentOrder || [])]},
-        });
-        added++;
-    }
-    if (added) {
-        log(`  card art added to ${added} card(s)`);
-    }
 }
 
 /**
