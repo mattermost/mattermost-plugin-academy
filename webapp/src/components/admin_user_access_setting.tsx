@@ -172,13 +172,17 @@ export default function AdminUserAccessSetting(props: Props) {
                 </div>
             </div>
 
-            <div className='AcademyUserAccessSetting__label'>{'Admin Guides'}</div>
-            <div className='AcademyUserAccessSetting__control'>
-                {renderGuideList(adminGuides, 'admin')}
-                <div className='AcademyUserAccessSetting__help'>
-                    {'Choose which admin guides are available in Academy. Admin guides are hidden from end-users unless Test Mode is enabled.'}
-                </div>
-            </div>
+            {adminGuides.length > 0 && (
+                <>
+                    <div className='AcademyUserAccessSetting__label'>{'Admin Guides'}</div>
+                    <div className='AcademyUserAccessSetting__control'>
+                        {renderGuideList(adminGuides, 'admin')}
+                        <div className='AcademyUserAccessSetting__help'>
+                            {'Choose which admin guides are available in Academy. Admin guides are hidden from end-users unless Test Mode is enabled.'}
+                        </div>
+                    </div>
+                </>
+            )}
 
             <div className='AcademyUserAccessSetting__label'>{'Test Mode'}</div>
             <div className='AcademyUserAccessSetting__control'>
