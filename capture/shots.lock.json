@@ -666,15 +666,6 @@
             "server": "local",
             "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
         },
-        "boards-product-menu": {
-            "guide": "boards",
-            "file": "boards-product-menu.webp",
-            "width": 572,
-            "height": 434,
-            "bytes": 13434,
-            "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
-        },
         "boards-find-boards": {
             "guide": "boards",
             "file": "boards-find-boards.webp",
