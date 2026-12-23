@@ -145,6 +145,11 @@ const aiQuickStart: Guide = {
                 {
                     title: 'Refine and then post the summary',
                     description: 'Refine your summary by typing in the Agents pane. When ready, select <strong>Post summary</strong> to share the refined summary with all users in the original call thread.',
+                    media: {
+                        type: 'image',
+                        file: 'ai-call-summary.webp',
+                        alt: 'A meeting summary in the Agents pane, with a Post summary button to share it to the original call thread',
+                    },
                     tip: 'Recording and transcription must be enabled by your System Admin to use this feature.',
                 },
             ],
