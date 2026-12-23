@@ -41,10 +41,9 @@
   "boards": {
     "requiresPlugins": ["focalboard"],
     "modules": [
-      {"id": "opening-boards"},
+      {"id": "boards-and-views"},
       {"id": "create-a-board"},
       {"id": "cards-and-properties"},
-      {"id": "views"},
       {"id": "sharing-and-linking"}
     ]
   },
