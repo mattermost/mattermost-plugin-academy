@@ -1931,8 +1931,7 @@ export const SHOTS = [
      * route; see "Licence-gated plugin UI" in README.md. On a server without either, these shots
      * fail on a missing button rather than photographing a screen without it.
      *
-     * Still out of reach: Summarize Calls (the Calls plugin, and ffmpeg for transcription) and
-     * semantic search (an embeddings provider, and pgvector in the database).
+     * Still out of reach: Summarize Calls (the Calls plugin, and ffmpeg for transcription).
      */
 
     {
