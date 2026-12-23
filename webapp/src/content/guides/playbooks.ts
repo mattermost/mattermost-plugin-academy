@@ -193,10 +193,6 @@ const playbooks: Guide = {
                     description: 'If the playbook defines broadcast channels, the Playbooks bot copies each status update into them. Stakeholders can follow a quiet broadcast channel instead of joining the busy run channel. Editing or deleting the original update does not change the broadcast copy.',
                 },
                 {
-                    title: 'Ask for an update',
-                    description: 'If you need to know where a run stands, open the run details page, select the menu next to <strong>Post update</strong>, then select <strong>Request update</strong>. The owner is notified that an update has been requested.',
-                },
-                {
                     title: 'Finish the run',
                     description: 'When the process is done, select <strong>Finish run</strong> below the checklist, or type <strong>/playbook finish</strong> in the run channel. Status updates are disabled once a run is finished, and the Playbooks bot asks whether you want to complete a retrospective.',
                     media: {
