@@ -1336,7 +1336,7 @@ export const SHOTS = [
         id: 'boards-sidebar',
         guide: 'boards',
         module: 'create-a-board',
-        alt: 'The Boards sidebar, with five boards filed into Planning and Platform categories',
+        alt: 'The Boards sidebar, with boards filed into Incident response and Security projects categories, and one board expanded to show its Board, Calendar, and Table views',
 
         // From Find boards down to the end of the Platform category. Below it is the default
         // Boards category, empty once everything is filed — nothing the step needs.
@@ -1434,7 +1434,7 @@ export const SHOTS = [
         id: 'boards-card-properties',
         guide: 'boards',
         module: 'cards-and-properties',
-        alt: 'A card\'s properties: select, person, date, number, multi-select, URL and checkbox values',
+        alt: 'A card\'s properties: status, priority, owner, area, accounts affected, a reference link, and a checkbox toggle',
 
         // The property list. Values sit in the left part of a wide column, so the empty right
         // side is trimmed.
@@ -1467,7 +1467,7 @@ export const SHOTS = [
     },
     ...[
         {view: 'table', caption: 'Table', alt: 'The Table layout: a row per card, a column per property', ready: '.TableRow'},
-        {view: 'calendar', caption: 'Calendar', alt: 'The Calendar layout: cards placed on their due dates', ready: '.fc-daygrid-event, .fc-event'},
+        {view: 'calendar', caption: 'Calendar', alt: 'The Calendar layout: cards placed on the calendar by date', ready: '.fc-daygrid-event, .fc-event'},
     ].map(({view, caption, alt, ready}) => ({
         id: `boards-view-${view}`,
         guide: 'boards',
@@ -1700,7 +1700,7 @@ export const SHOTS = [
         guide: 'playbooks',
         module: 'retrospectives',
         source: 'remote',
-        alt: 'The run timeline, recording status updates, a task assignment, and a slash command in order',
+        alt: 'The run timeline, recording a checked-off task, a status update, a slash command, and an assignee change',
 
         // Down to the end of the last event; the element runs on past it as empty space.
         clip: {of: "[data-testid='rhs-timeline']", maxHeight: 365},
@@ -1715,7 +1715,7 @@ export const SHOTS = [
         guide: 'playbooks',
         module: 'retrospectives',
         source: 'remote',
-        alt: 'A completed retrospective report for a run',
+        alt: 'A retrospective report being written, with a summary, root cause, and action items',
         clip: {of: "[data-testid='run-retrospective-section']", maxHeight: 470},
         async setup(page, {playbooksURL}) {
             await page.goto(playbooksURL(`/runs/${PB.runId}`));
