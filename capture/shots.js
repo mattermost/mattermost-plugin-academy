@@ -1390,32 +1390,6 @@ export const SHOTS = [
         },
     },
     {
-        id: 'boards-template-from-board',
-        guide: 'boards',
-        module: 'create-a-board',
-        alt: 'A board\'s options menu in the sidebar, with the pointer on New template from board',
-
-        // The Platform category and the menu, isolated from the board the menu falls over. The
-        // sidebar runs on behind the menu rather than stopping at the category's last board.
-        clip: {
-            of: ['.Sidebar', '.Sidebar .Menu .menu-contents'],
-            isolate: true,
-            topOf: `.${CLIP_TARGET}`,
-            bottomOf: '.Sidebar .Menu .menu-contents',
-        },
-        async setup(page, {boardURL}) {
-            await page.goto(boardURL());
-            await settleBoard(page);
-
-            const item = page.locator('.SidebarBoardItem').filter({hasText: 'Bug Triage'}).first();
-            await markForClip(page.locator('.SidebarCategory').filter({hasText: 'Bug Triage'}).first());
-            await item.hover();
-            await item.locator('.MenuWrapper').last().click();
-            await page.getByText('New template from board').first().hover();
-            await settleMenu(page);
-        },
-    },
-    {
         id: 'boards-kanban',
         guide: 'boards',
         module: 'boards-and-views',

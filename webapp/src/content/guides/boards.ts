@@ -82,7 +82,7 @@ const boards: Guide = {
             icon: 'folder-outline',
             minutes: 3,
             title: 'Create a board from a template or from scratch',
-            summary: 'Templates give you properties, saved views, and example cards out of the box. Start from the closest template, or build an empty board and save it as a template for your team.',
+            summary: 'Templates give you properties, saved views, and example cards out of the box. Start from the closest template, or build an empty board from scratch.',
             steps: [
                 {
                     title: 'Start from a template',
@@ -106,16 +106,6 @@ const boards: Guide = {
                         alt: 'The Boards sidebar, with five boards filed into Planning and Platform categories',
                     },
                     callout: {type: 'tip', text: 'Sidebar categories are personal to you — rearranging them doesn\'t change what anyone else sees.'},
-                },
-                {
-                    title: 'Turn a board into a reusable template',
-                    description: 'Once a board is set up the way your team works, hover over its name in the sidebar, open the options menu, and select <strong>New template from board</strong>. Your custom template appears in the template picker alongside the standard ones.',
-                    media: {
-                        type: 'image',
-                        file: 'boards-template-from-board.webp',
-                        alt: 'A board\'s options menu in the sidebar, with the pointer on New template from board',
-                    },
-                    callout: {type: 'tip', text: 'Custom templates are private to you by default. Open the template editor and select <strong>Share</strong> to give the team Viewer access so everyone can use it.'},
                 },
             ],
         },
