@@ -106,7 +106,7 @@ const GUIDES = {
         file: 'boards.ts',
         steps: {
             'What a board does': 'boards-kanban',
-            'Switch views over the same cards': ['boards-view-menu', 'boards-view-table', 'boards-view-gallery', 'boards-view-calendar'],
+            'Switch views over the same cards': ['boards-view-menu', 'boards-view-table', 'boards-view-calendar'],
             'Find boards across your team': 'boards-find-boards',
             'Start from a template': 'boards-template-picker',
             'Organize boards into sidebar categories': 'boards-sidebar',

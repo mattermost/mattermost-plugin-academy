@@ -1478,24 +1478,21 @@ export const SHOTS = [
         id: 'boards-view-menu',
         guide: 'boards',
         module: 'boards-and-views',
-        alt: 'The view menu in the board header, with Add view open on Board, Table, Gallery and Calendar',
+        alt: 'The view menu in the board header',
         caption: 'Add a view',
 
-        // The view selector, its menu and the Add view submenu, isolated from the cards both
-        // menus fall over.
+        // The view selector and its menu, isolated from the cards the menu falls over.
         clip: {of: ['.ViewHeader .viewSelector', '.ViewHeader .viewSelector .Menu .menu-contents'], all: true, isolate: true},
         async setup(page, {boardURL}) {
             await page.goto(boardURL());
             await settleBoard(page);
             await page.locator('.ViewHeader .viewSelector .MenuWrapper').first().click();
-            await page.getByText('Add view', {exact: false}).first().hover();
-            await page.locator('.SubMenu').getByText('Calendar').waitFor({state: 'visible'});
+            await page.locator('.ViewHeader .viewSelector').getByText('Add view').waitFor({state: 'visible'});
             await settleMenu(page);
         },
     },
     ...[
         {view: 'table', caption: 'Table', alt: 'The Table layout: a row per card, a column per property', ready: '.TableRow'},
-        {view: 'gallery', caption: 'Gallery', alt: 'The Gallery layout: each card shown by the first image attached to it', ready: '.GalleryCard'},
         {view: 'calendar', caption: 'Calendar', alt: 'The Calendar layout: cards placed on their due dates', ready: '.fc-daygrid-event, .fc-event'},
     ].map(({view, caption, alt, ready}) => ({
         id: `boards-view-${view}`,
@@ -1506,7 +1503,7 @@ export const SHOTS = [
 
         // Three of the four layouts, shown together under "Switch views over the same cards"; the
         // Kanban board is already pictured in "What a board does". From the view header down, cut to the guide's column.
-        clip: {of: '.BoardComponent', topOf: '.ViewHeader', maxHeight: view === 'gallery' ? 330 : 420, maxWidth: 840},
+        clip: {of: '.BoardComponent', topOf: '.ViewHeader', maxHeight: 420, maxWidth: 840},
         async setup(page, {boardURL}) {
             await page.goto(boardURL(view));
             await page.locator('.BoardComponent').waitFor({state: 'visible', timeout: 40000});

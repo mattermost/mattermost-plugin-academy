@@ -639,15 +639,6 @@
             "server": "local",
             "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
         },
-        "boards-view-gallery": {
-            "guide": "boards",
-            "file": "boards-view-gallery.webp",
-            "width": 1680,
-            "height": 660,
-            "bytes": 48180,
-            "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
-        },
         "boards-view-calendar": {
             "guide": "boards",
             "file": "boards-view-calendar.webp",
