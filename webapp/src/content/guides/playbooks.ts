@@ -256,7 +256,7 @@ const playbooks: Guide = {
                     description: 'Open <strong>Channel Actions</strong> from the channel menu, enter a keyword, and choose the playbook it should offer. The keyword can be a word or a phrase that appears in a message — <strong>SEV1</strong>, <strong>outage</strong>, or <strong>deploy failed</strong>. When someone posts it, Mattermost prompts to start that playbook.',
                     media: {
                         type: 'image',
-                        file: 'triggers-step1-9e6405dce4.svg',
+                        file: 'pb-triggers.webp',
                         alt: 'Channel Actions modal showing a keyword trigger with Prompt to run a playbook enabled',
                     },
                 },
@@ -280,7 +280,7 @@ const playbooks: Guide = {
                     media: {
                         type: 'image',
                         file: 'pb-retrospective.webp',
-                        alt: 'A completed retrospective report for a run',
+                        alt: 'A retrospective report being written, with a summary, root cause, and action items',
                     },
                 },
                 {
@@ -289,7 +289,7 @@ const playbooks: Guide = {
                     media: {
                         type: 'image',
                         file: 'pb-timeline.webp',
-                        alt: 'The run timeline, recording status updates, a task assignment, and a slash command in order',
+                        alt: 'The run timeline, recording a checked-off task, a status update, a slash command, and an assignee change',
                     },
                 },
                 {
@@ -299,6 +299,11 @@ const playbooks: Guide = {
                 {
                     title: 'Record metrics',
                     description: 'Metrics are enabled alongside retrospectives and defined on the playbook as numeric, time, or value inputs. Enter a value for each metric in the run\'s retrospective section. Values stay editable until you publish.',
+                    media: {
+                        type: 'image',
+                        file: 'pb-metrics.webp',
+                        alt: 'Retrospective metrics being filled in: time to contain, cost of response, and accounts affected, each shown with its target',
+                    },
                 },
                 {
                     title: 'Compare runs over time',

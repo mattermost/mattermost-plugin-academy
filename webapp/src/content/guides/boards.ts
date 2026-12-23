@@ -39,7 +39,7 @@ const boards: Guide = {
                 },
                 {
                     title: 'Switch views over the same cards',
-                    description: 'Select the menu next to the current view name and choose <strong>+ Add view</strong> to save another layout over the same cards. <strong>Board</strong> is the Kanban view, with cards in columns you can drag them between. <strong>Table</strong> gives you an editable row per card, and <strong>Calendar</strong> places cards on their due dates.',
+                    description: 'Select the menu next to the current view name and choose <strong>+ Add view</strong> to save another layout over the same cards. <strong>Board</strong> is the Kanban view, with cards in columns you can drag them between. <strong>Table</strong> gives you an editable row per card, and <strong>Calendar</strong> places cards by date.',
                     media: [
                         {
                             type: 'image',
@@ -56,14 +56,14 @@ const boards: Guide = {
                         {
                             type: 'image',
                             file: 'boards-view-calendar.webp',
-                            alt: 'The Calendar layout: cards placed on their due dates',
+                            alt: 'The Calendar layout: cards placed on the calendar by date',
                             caption: 'Calendar',
                         },
                     ],
                 },
                 {
                     title: 'Group, filter, and sort each view',
-                    description: 'Use <strong>Group by</strong> (on any Select or Person property), <strong>Filter</strong>, and <strong>Sort</strong> in the board header to tailor a view without changing the underlying cards. Use <strong>Search cards</strong> in the top-right to find a card by title.',
+                    description: 'Use <strong>Group by</strong> (on any Select or Person property), <strong>Filter</strong>, and <strong>Sort</strong> in the board header to tailor a view without changing the underlying cards. Use <strong>Search cards</strong> in the top-right to find a card by title or property values.',
                 },
                 {
                     title: 'Find boards across your team',
@@ -86,7 +86,7 @@ const boards: Guide = {
             steps: [
                 {
                     title: 'Start from a template',
-                    description: 'Select the plus icon at the top of the Boards sidebar, then select <strong>Create New Board</strong>. Preview standard templates like <strong>Project Tasks</strong>, <strong>Roadmap</strong>, <strong>Sprint Planner</strong>, <strong>Meeting Agenda</strong>, or <strong>Team Retrospective</strong>, then select <strong>Use this template</strong>. Everything is editable once created.',
+                    description: 'Select the plus icon at the top of the Boards sidebar, then select <strong>Create New Board</strong>. Preview standard templates like <strong>Project Tasks</strong>, <strong>Roadmap</strong>, <strong>Meeting Agenda</strong>, <strong>Company Goals &amp; OKRs</strong>, or <strong>Sales Pipeline CRM</strong>, then select <strong>Use this template</strong>. Everything is editable once created.',
                     media: {
                         type: 'image',
                         file: 'boards-template-picker.webp',
@@ -95,7 +95,7 @@ const boards: Guide = {
                 },
                 {
                     title: 'Or start from a blank board',
-                    description: 'Select <strong>Create empty board</strong> from the template picker when you want to define your own properties and views from scratch. Select the title to rename the board, and hover above it to add a short description.',
+                    description: 'Select <strong>Create an empty board</strong> from the template picker when you want to define your own properties and views from scratch. Select the title to rename the board, and hover above it to add a short description.',
                 },
                 {
                     title: 'Organize boards into sidebar categories',
@@ -103,7 +103,7 @@ const boards: Guide = {
                     media: {
                         type: 'image',
                         file: 'boards-sidebar.webp',
-                        alt: 'The Boards sidebar, with five boards filed into Planning and Platform categories',
+                        alt: 'The Boards sidebar, with boards filed into Incident response and Security projects categories, and one board expanded to show its Board, Calendar, and Table views',
                     },
                     callout: {type: 'tip', text: 'Sidebar categories are personal to you — rearranging them doesn\'t change what anyone else sees.'},
                 },
@@ -132,13 +132,13 @@ const boards: Guide = {
                     media: {
                         type: 'image',
                         file: 'boards-card-properties.webp',
-                        alt: 'A card\'s properties: select, person, date, number, multi-select, URL and checkbox values',
+                        alt: 'A card\'s properties: status, priority, owner, area, accounts affected, a reference link, and a checkbox toggle',
                     },
                     callout: {type: 'tip', text: 'Properties belong to the board, not one card. Renaming, retyping, or deleting a property updates every card on the board.'},
                 },
                 {
                     title: 'Choose which properties appear on the board',
-                    description: 'Select <strong>Properties</strong> in the board header to toggle which properties show on card previews, including <strong>Comments and Description</strong> badges for checklist progress and comment counts.',
+                    description: 'Select <strong>Properties</strong> in the board header to toggle which properties show on card previews. Turn on <strong>Comments and description</strong> to add badges showing whether a card has a description, its comment count, and its checklist progress.',
                 },
                 {
                     title: 'Comment, @mention, and follow',
@@ -180,7 +180,7 @@ const boards: Guide = {
                 },
                 {
                     title: 'Export or import a board',
-                    description: 'Open the options menu next to <strong>New</strong> at the top of the board to <strong>Export to CSV</strong> (cards and properties) or <strong>Export board archive</strong> (a full backup including descriptions, comments, and images). Import an archive from the gear menu next to your profile picture.',
+                    description: 'Use the <strong>...</strong> menu in the board header to <strong>Export to CSV</strong> (cards and properties) or <strong>Export board archive</strong> (a full backup including descriptions, comments, and images). To import, open the gear menu at the top of Boards and select <strong>Import</strong> > <strong>Import archive</strong>.',
                 },
             ],
         },
