@@ -26,7 +26,7 @@ const boards: Guide = {
             icon: 'table-large',
             minutes: 3,
             title: 'Organize work across boards and views',
-            summary: 'A board tracks a project as cards. Views let your team look at those same cards as a Kanban board, table, gallery, or calendar — each with its own grouping, filters, and sort.',
+            summary: 'A board tracks a project as cards. Views let your team look at those same cards as a Kanban board, table, or calendar — each with its own grouping, filters, and sort.',
             steps: [
                 {
                     title: 'What a board does',
@@ -39,12 +39,12 @@ const boards: Guide = {
                 },
                 {
                     title: 'Switch views over the same cards',
-                    description: 'Select the menu next to the current view name and choose <strong>+ Add view</strong> to save another layout over the same cards. <strong>Board</strong> groups cards into draggable columns, <strong>Table</strong> gives you an editable row per card, <strong>Gallery</strong> highlights each card\'s first image, and <strong>Calendar</strong> places cards on their due dates.',
+                    description: 'Select the menu next to the current view name and choose <strong>+ Add view</strong> to save another layout over the same cards. <strong>Board</strong> is the Kanban view, with cards in columns you can drag them between. <strong>Table</strong> gives you an editable row per card, and <strong>Calendar</strong> places cards on their due dates.',
                     media: [
                         {
                             type: 'image',
                             file: 'boards-view-menu.webp',
-                            alt: 'The view menu in the board header, with Add view open on Board, Table, Gallery and Calendar',
+                            alt: 'The view menu in the board header',
                             caption: 'Add a view',
                         },
                         {
@@ -52,12 +52,6 @@ const boards: Guide = {
                             file: 'boards-view-table.webp',
                             alt: 'The Table layout: a row per card, a column per property',
                             caption: 'Table',
-                        },
-                        {
-                            type: 'image',
-                            file: 'boards-view-gallery.webp',
-                            alt: 'The Gallery layout: each card shown by the first image attached to it',
-                            caption: 'Gallery',
                         },
                         {
                             type: 'image',

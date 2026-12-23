@@ -1333,32 +1333,9 @@ export const SHOTS = [
     /* ================= boards ================= */
 
     {
-        id: 'boards-product-menu',
-        guide: 'boards',
-        module: 'opening-boards',
-        alt: 'The product menu open in the top-left corner, with the pointer on Boards',
-
-        // The menu's button and its list of products, cut after the last product: the edition
-        // notice below them is not the step.
-        clip: {
-            // The list, not `#product-switcher-menu`: that is a zero-height wrapper, never visible.
-            of: ['#product_switch_menu', '#product-switcher-menu-dropdown'],
-            isolate: true,
-            bottomOf: '#product-menu-item-mattermost-ai',
-        },
-        async setup(page, {channelURL}) {
-            await page.goto(channelURL('ops-bridge'));
-            await settle(page);
-            await page.locator('#product_switch_menu').click();
-            await page.locator('#product-menu-item-focalboard').waitFor({state: 'visible'});
-            await page.locator('#product-menu-item-focalboard').hover();
-            await settleMenu(page);
-        },
-    },
-    {
         id: 'boards-sidebar',
         guide: 'boards',
-        module: 'opening-boards',
+        module: 'create-a-board',
         alt: 'The Boards sidebar, with five boards filed into Planning and Platform categories',
 
         // From Find boards down to the end of the Platform category. Below it is the default
@@ -1373,7 +1350,7 @@ export const SHOTS = [
     {
         id: 'boards-find-boards',
         guide: 'boards',
-        module: 'opening-boards',
+        module: 'boards-and-views',
         alt: 'The Find Boards dialog, matching board names as you type',
 
         // The dialog down to its last match; the rest of it is empty list.
@@ -1441,7 +1418,7 @@ export const SHOTS = [
     {
         id: 'boards-kanban',
         guide: 'boards',
-        module: 'cards-and-properties',
+        module: 'boards-and-views',
         alt: 'A board in the Kanban layout, with cards grouped into Backlog, In progress, and In review columns',
 
         // The board's first three columns. The whole board is 1190px wide, which the guide would
@@ -1458,7 +1435,7 @@ export const SHOTS = [
         module: 'cards-and-properties',
         alt: 'A card\'s description built from blocks: text, a divider, a heading, and checkboxes',
 
-        // The description and nothing above it. "Write the description" names Text, Divider and
+        // The description and nothing above it. "Add a card and build its description" names Text, Divider and
         // Checkbox blocks, and seed.js builds this card's description from all three.
         // `.octo-content` is the blocks themselves, without the Add content row under them.
         clip: {of: '.Dialog .CardDetail.content-blocks .octo-content', pad: 8},
@@ -1500,35 +1477,33 @@ export const SHOTS = [
     {
         id: 'boards-view-menu',
         guide: 'boards',
-        module: 'views',
-        alt: 'The view menu in the board header, with Add view open on Board, Table, Gallery and Calendar',
+        module: 'boards-and-views',
+        alt: 'The view menu in the board header',
+        caption: 'Add a view',
 
-        // The view selector, its menu and the Add view submenu, isolated from the cards both
-        // menus fall over.
+        // The view selector and its menu, isolated from the cards the menu falls over.
         clip: {of: ['.ViewHeader .viewSelector', '.ViewHeader .viewSelector .Menu .menu-contents'], all: true, isolate: true},
         async setup(page, {boardURL}) {
             await page.goto(boardURL());
             await settleBoard(page);
             await page.locator('.ViewHeader .viewSelector .MenuWrapper').first().click();
-            await page.getByText('Add view', {exact: false}).first().hover();
-            await page.locator('.SubMenu').getByText('Calendar').waitFor({state: 'visible'});
+            await page.locator('.ViewHeader .viewSelector').getByText('Add view').waitFor({state: 'visible'});
             await settleMenu(page);
         },
     },
     ...[
         {view: 'table', caption: 'Table', alt: 'The Table layout: a row per card, a column per property', ready: '.TableRow'},
-        {view: 'gallery', caption: 'Gallery', alt: 'The Gallery layout: each card shown by the first image attached to it', ready: '.GalleryCard'},
         {view: 'calendar', caption: 'Calendar', alt: 'The Calendar layout: cards placed on their due dates', ready: '.fc-daygrid-event, .fc-event'},
     ].map(({view, caption, alt, ready}) => ({
         id: `boards-view-${view}`,
         guide: 'boards',
-        module: 'views',
+        module: 'boards-and-views',
         alt,
         caption,
 
-        // Three of the four layouts, shown together under "Pick a layout"; the Kanban board is
-        // already pictured in "Add a card". From the view header down, cut to the guide's column.
-        clip: {of: '.BoardComponent', topOf: '.ViewHeader', maxHeight: view === 'gallery' ? 330 : 420, maxWidth: 840},
+        // Three of the four layouts, shown together under "Switch views over the same cards"; the
+        // Kanban board is already pictured in "What a board does". From the view header down, cut to the guide's column.
+        clip: {of: '.BoardComponent', topOf: '.ViewHeader', maxHeight: 420, maxWidth: 840},
         async setup(page, {boardURL}) {
             await page.goto(boardURL(view));
             await page.locator('.BoardComponent').waitFor({state: 'visible', timeout: 40000});
