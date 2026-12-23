@@ -158,17 +158,8 @@ const playbooks: Guide = {
                     description: 'Hover a task and select the calendar icon to set a due date. Dates can be typed in plain language, such as <strong>in two hours</strong>, or numerically, such as <strong>15 March 2026</strong>. You can also sort the run overview by due date.',
                 },
                 {
-                    title: 'Skip what does not apply',
-                    description: 'Not every task fits every run. Skip a task rather than checking it off, so the record shows the step was deliberately set aside instead of completed. Unskip it if circumstances change.',
-                },
-                {
                     title: 'Let task actions close tasks for you',
                     description: 'A task can be configured to complete itself when specific text appears in the run — for example a deploy bot posting <strong>rollout complete</strong>. The match is set up on the playbook and looks for any of the words you provide, so prefer a distinctive phrase over single common words.',
-                },
-                {
-                    title: 'Track your own work across runs',
-                    description: 'Type <strong>/playbook todo</strong> for a refreshed list of the tasks assigned to you. For a fuller view, open the task inbox from the header of the Playbooks page — it lists every task assigned to you across active runs, sorted by due date, where you can complete, skip, reassign, or reschedule them.',
-                    tip: 'The Playbooks bot also sends a daily digest listing your outstanding tasks and any status updates you owe.',
                 },
             ],
         },
