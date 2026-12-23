@@ -144,19 +144,6 @@ const GUIDES = {
         },
     },
     /**
-     * Two steps, out of 31, and both are the same dialog — which genuinely is the screen both
-     * point at. Update Guide is mostly CLI and process: backups, schema migrations, rollbacks.
-     * The pre-flight items that *would* suit a screenshot (plugin versions, PostgreSQL) are
-     * `ChecklistItem`s rather than `Step`s, and ChecklistItem has no `media` field.
-     */
-    'update-guide': {
-        file: 'update_guide.ts',
-        steps: {
-            'Find the version you are running': 'about-mattermost',
-            'Confirm the version and schema version': 'about-mattermost',
-        },
-    },
-    /**
      * Captures replace the guide's hand-drawn SVG scenes, which did not match the product.
      * `scrubSvg` removes the rest rather than leave a mix: Summarize Calls needs the Calls
      * plugin and ffmpeg, and AI search needs an embeddings provider and pgvector, none of which

@@ -437,8 +437,6 @@ MM_ADMIN_TOKEN=... node setup_agents.mjs
 - **Summarize Calls** needs a call recording and its transcription. The test server has Calls, but
   an older Agents (1.2.2) than the rest of the AI guide, and recording a call there is a real write
   to a shared server.
-- **About Mattermost reads "Server Version: dev".** True of a dev build, and not what an admin
-  upgrading sees. Capturing that one shot from a real server would fix it.
 
 ## Licence-gated plugin UI
 

@@ -60,15 +60,5 @@
       {"id": "triggers"},
       {"id": "retrospectives"}
     ]
-  },
-  "update-guide": {
-    "modules": [
-      {"id": "know-your-track"},
-      {"id": "plan-the-path"},
-      {"id": "pre-flight"},
-      {"id": "running-it"},
-      {"id": "verify-and-roll-back"},
-      {"id": "what-you-unlocked"}
-    ]
   }
 }

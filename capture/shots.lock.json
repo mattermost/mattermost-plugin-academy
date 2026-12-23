@@ -360,15 +360,6 @@
             "server": "local",
             "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
         },
-        "about-mattermost": {
-            "guide": "update-guide",
-            "file": "about-mattermost.webp",
-            "width": 900,
-            "height": 425,
-            "bytes": 24156,
-            "server": "local",
-            "serverVersion": "11.11.0.dev.5fcbefedd869cb3ec6e8599de2283bfd58a3a4ac84b7c721096c41a12268c703.false"
-        },
         "ai-agents-pane": {
             "guide": "ai-quick-start",
             "file": "ai-agents-pane.webp",
