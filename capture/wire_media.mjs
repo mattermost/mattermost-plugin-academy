@@ -110,7 +110,6 @@ const GUIDES = {
             'Find boards across your team': 'boards-find-boards',
             'Start from a template': 'boards-template-picker',
             'Organize boards into sidebar categories': 'boards-sidebar',
-            'Turn a board into a reusable template': 'boards-template-from-board',
             'Add a card and build its description': 'boards-card-detail',
             'Add board-wide properties': 'boards-card-properties',
             'Set team access and individual roles': 'boards-share-dialog',
