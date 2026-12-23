@@ -1,12 +1,12 @@
-/* Matches Agents System Console Panel (panel.tsx) heading/container. */
+/* Matches Mattermost 12.3 Compass AdminPanel container. */
 .AcademyAdminPanel {
     display: flex;
     flex-direction: column;
     padding: 32px;
-    border: 1px solid rgba(var(--center-channel-color-rgb, 63, 67, 80), 0.24);
+    border: 1px solid rgba(var(--center-channel-color-rgb, 63, 67, 80), 0.08);
     background: var(--center-channel-bg, #fff);
-    border-radius: 4px;
-    box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-m, 8px);
+    box-shadow: var(--elevation-1, 0 2px 3px 0 rgba(0, 0, 0, 0.08));
     overflow: visible;
 
     /* Agents ConfigContainer uses gap: 20px between panels. */
