@@ -1630,31 +1630,6 @@ export const SHOTS = [
         },
     },
 
-    /* ================= Upgrading Mattermost ================= */
-
-    {
-        id: 'about-mattermost',
-        guide: 'update-guide',
-        module: 'know-your-track',
-        alt: 'The About Mattermost dialog, showing the server version and database schema version',
-
-        // Cropped above the "Hostname:" row, which starts 285px down and prints the machine
-        // that took the screenshot. The version and schema rows sit above it.
-        // assertNoOperatorIdentity fails this shot if that row lands in frame.
-        clip: {of: '.modal-content', maxHeight: 283},
-        scale: MODAL_SCALE,
-        async setup(page, {channelURL}) {
-            await page.goto(channelURL('ops-bridge'));
-            await settle(page);
-
-            await page.locator('#product_switch_menu').click();
-            await page.getByText(/About Mattermost/i).first().click();
-            await page.locator('.modal-content').first().waitFor({state: 'visible', timeout: 20000});
-            await page.waitForTimeout(1200);
-            await page.mouse.move(0, 0);
-        },
-    },
-
     /* ================= playbooks (remote) ================= */
 
     {

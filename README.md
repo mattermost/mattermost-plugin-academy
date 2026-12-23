@@ -11,7 +11,7 @@ Short, interactive walk-through guides that help end-users and admins get more d
 - **Interactive guides**: Step-by-step modules with screenshots and in-product walk-throughs
 - **Badges**: Earn a badge when you finish a guide; optionally show badges on user profiles
 - **Progress tracking**: Per-guide and module completion, with continue / review flows
-- **Audience filters**: Browse guides for end-users, admins, or everyone
+- **Audience filters**: Browse guides for end-users, admins, or everyone when admin guides are available
 - **Access controls**: Admins choose who can use Academy and which guides are available
 - **Completion reporting**: System Console charts and export for guide completion over time
 - **Deep integration**: Entry points in the product switcher, apps bar, help menu, and `/academy` slash command
@@ -26,10 +26,6 @@ Short, interactive walk-through guides that help end-users and admins get more d
 - **[Advanced Search Techniques](webapp/src/content/guides/advanced_search.ts)**: Search filters, precision syntax, file search, and AI semantic search
 - **[Project Tracking with Boards](webapp/src/content/guides/boards.ts)**: Boards, cards, properties, views, and channel links
 - **[Workflow Automation with Playbooks](webapp/src/content/guides/playbooks.ts)**: Checklists, status updates, playbook setup, and retrospectives
-
-### Admin
-
-- **[Upgrading Mattermost](webapp/src/content/guides/update_guide.ts)**: Release tracks, upgrade paths, pre-flight checks, verification, and rollback
 
 ### System Requirements
 

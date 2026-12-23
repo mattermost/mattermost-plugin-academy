@@ -30,7 +30,15 @@ export default function AcademyRHS() {
     const {guides: availableGuides, canSeeAdminGuides} = useAvailableGuides();
     const [progress, setProgress] = useState<Record<string, ProgressRecord>>({});
     const [filter, setFilter] = useState<AudienceFilterValue>('all');
-    const guides = useMemo(() => filterByAudience(availableGuides, filter), [filter, availableGuides]);
+    const hasAdminGuides = useMemo(
+        () => availableGuides.some((g) => g.audiences.includes('admin')),
+        [availableGuides],
+    );
+    const showAudienceFilters = canSeeAdminGuides && hasAdminGuides;
+    const guides = useMemo(
+        () => (showAudienceFilters ? filterByAudience(availableGuides, filter) : availableGuides),
+        [showAudienceFilters, filter, availableGuides],
+    );
 
     useEffect(() => {
         if (access !== 'allowed') {
@@ -89,7 +97,7 @@ export default function AcademyRHS() {
 
             <div className='academy-rhs__body'>
                 {/* The same audience filter as the catalog, for the same people. */}
-                {canSeeAdminGuides && (
+                {showAudienceFilters && (
                     <div className='academy-rhs__filters'>
                         <AudienceFilter
                             value={filter}
