@@ -200,40 +200,40 @@ func TestPutRejectedWhenGuidePluginIsOff(t *testing.T) {
 // A module gated behind an inactive plugin drops out of the yardstick, so the
 // guide stays finishable rather than becoming permanently incomplete.
 func TestGuideCompletesWithoutModulesGatedByInactivePlugin(t *testing.T) {
-	h := newTestHandler(newTestStore(newMemKV()), stubPolicy{guideEnabled: true, disabledPlugins: []string{"mattermost-ai"}})
-	body := `{"completedModuleIds":["search-basics","search-filters","precision","file-search","channels-mentions-saved"]}`
+	h := newTestHandler(newTestStore(newMemKV()), stubPolicy{guideEnabled: true, disabledPlugins: []string{"com.mattermost.calls"}})
+	body := `{"completedModuleIds":["ai-chat","summarize-threads","summarize-channels","ai-search","rewrite-with-ai","custom-agents"]}`
 
-	put := call(h.PutProgress, http.MethodPut, "/api/v1/progress/advanced-search", body, "user1", map[string]string{"guideId": "advanced-search"})
+	put := call(h.PutProgress, http.MethodPut, "/api/v1/progress/ai-quick-start", body, "user1", map[string]string{"guideId": "ai-quick-start"})
 	require.Equal(t, http.StatusOK, put.Code)
 
 	var saved Record
 	require.NoError(t, json.Unmarshal(put.Body.Bytes(), &saved))
 	assert.True(t, saved.EverCompleted)
-	assert.NotContains(t, saved.CompletedModuleIDs, "semantic-search")
+	assert.NotContains(t, saved.CompletedModuleIDs, "summarize-calls")
 }
 
 // The mirror of the case above: while the plugin is off, its module is not a
 // valid completion, so it cannot be banked for a later plugin-on completion.
 func TestPutDropsModuleGatedByInactivePlugin(t *testing.T) {
-	h := newTestHandler(newTestStore(newMemKV()), stubPolicy{guideEnabled: true, disabledPlugins: []string{"mattermost-ai"}})
-	body := `{"completedModuleIds":["search-basics","semantic-search"]}`
+	h := newTestHandler(newTestStore(newMemKV()), stubPolicy{guideEnabled: true, disabledPlugins: []string{"com.mattermost.calls"}})
+	body := `{"completedModuleIds":["ai-chat","summarize-calls"]}`
 
-	put := call(h.PutProgress, http.MethodPut, "/api/v1/progress/advanced-search", body, "user1", map[string]string{"guideId": "advanced-search"})
+	put := call(h.PutProgress, http.MethodPut, "/api/v1/progress/ai-quick-start", body, "user1", map[string]string{"guideId": "ai-quick-start"})
 	require.Equal(t, http.StatusOK, put.Code)
 
 	var saved Record
 	require.NoError(t, json.Unmarshal(put.Body.Bytes(), &saved))
-	assert.Equal(t, []string{"search-basics"}, saved.CompletedModuleIDs)
+	assert.Equal(t, []string{"ai-chat"}, saved.CompletedModuleIDs)
 }
 
 func TestTestModeIgnoresPluginGates(t *testing.T) {
-	h := newTestHandler(newTestStore(newMemKV()), stubPolicy{guideEnabled: true, testMode: true, disabledPlugins: []string{"mattermost-ai"}})
-	body := `{"completedModuleIds":["search-basics","semantic-search"]}`
+	h := newTestHandler(newTestStore(newMemKV()), stubPolicy{guideEnabled: true, testMode: true, disabledPlugins: []string{"com.mattermost.calls"}})
+	body := `{"completedModuleIds":["ai-chat","summarize-calls"]}`
 
-	put := call(h.PutProgress, http.MethodPut, "/api/v1/progress/advanced-search", body, "user1", map[string]string{"guideId": "advanced-search"})
+	put := call(h.PutProgress, http.MethodPut, "/api/v1/progress/ai-quick-start", body, "user1", map[string]string{"guideId": "ai-quick-start"})
 	require.Equal(t, http.StatusOK, put.Code)
 
 	var saved Record
 	require.NoError(t, json.Unmarshal(put.Body.Bytes(), &saved))
-	assert.Contains(t, saved.CompletedModuleIDs, "semantic-search")
+	assert.Contains(t, saved.CompletedModuleIDs, "summarize-calls")
 }
