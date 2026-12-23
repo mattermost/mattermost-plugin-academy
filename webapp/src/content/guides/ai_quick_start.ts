@@ -160,10 +160,20 @@ const aiQuickStart: Guide = {
                 {
                     title: 'Open the Search pane',
                     description: 'Open the <strong>Search</strong> pane and select the <strong>Agents</strong> option to use semantic search.',
+                    media: {
+                        type: 'image',
+                        file: 'ai-search-agents.webp',
+                        alt: 'The Search box with the Agents option selected beside Messages and Files, showing the agent selector below',
+                    },
                 },
                 {
                     title: 'Type in natural language',
                     description: 'Type your search query in natural language and skip the search filters.',
+                    media: {
+                        type: 'image',
+                        file: 'ai-search-query.webp',
+                        alt: 'The Search box with Agents selected and a natural-language question typed in: "How did we handle the credential compromise?"',
+                    },
                 },
             ],
         },
